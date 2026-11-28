@@ -1,0 +1,10 @@
+*.log
+*.bak
+*.tar*
+*.vdi
+*.vmdk
+.env*
+/private/
+/backups/
+/evidence/raw/
+~$*

@@ -1,0 +1,7 @@
+digraph State {
+ graph [rankdir=TB,bgcolor="white",pad=".2",ranksep=".4"];
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=12,color="#197872",fillcolor="#edf6f4"];
+ edge [color="#49646b",fontname="DejaVu Sans",fontsize=10];
+ pre [label="preauth · verrou actif ?"]; unix [label="pam_unix · secret correct ?"]; fail [label="authfail · inscrire un échec"]; ok [label="authsucc · effacer la série"]; deny [label="Refus"]; success [label="Succès"];
+ pre -> deny [label="oui"]; pre -> unix [label="non"]; unix -> ok [label="oui : saut de 1"]; unix -> fail [label="non"]; fail -> deny; ok -> success;
+}

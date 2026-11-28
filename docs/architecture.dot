@@ -1,0 +1,12 @@
+digraph Lab {
+ graph [rankdir=TB,bgcolor="white",pad=".2",nodesep=".3",ranksep=".45"];
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=13,color="#197872",fillcolor="#edf6f4"];
+ edge [color="#49646b",fontname="DejaVu Sans",fontsize=10];
+ client [label="pamtester · compte de laboratoire"];
+ service [label="libpam → /etc/pam.d/pamlab",fillcolor="#d4e9e5"];
+ auth [label="auth\nGroupe · compteur · secret"]; account [label="account\nÉtat du compte · liste d’accès"]; pw [label="password\nQualité · mise à jour"];
+ client -> service; service -> {auth account pw};
+ auth -> tally [label="lire / écrire"]; tally [label="/run/pamlab-tally"];
+ account -> acl [label="lire"]; acl [label="pamlab/access.conf"];
+ pw -> unix [label="transmettre le jeton"]; unix [label="Compte UNIX local"];
+}
